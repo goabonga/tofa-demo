@@ -11,7 +11,10 @@ import (
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
 )
 
-var greetingType = tftypes.Object{AttributeTypes: map[string]tftypes.Type{"name": tftypes.String, "text": tftypes.String}}
+var (
+	greetingType = tftypes.Object{AttributeTypes: map[string]tftypes.Type{"name": tftypes.String, "text": tftypes.String}}
+	textType     = tftypes.Object{AttributeTypes: map[string]tftypes.Type{"text": tftypes.String, "length": tftypes.Number, "sha256": tftypes.String}}
+)
 
 func serve(t *testing.T) tfprotov6.ProviderServer {
 	t.Helper()
@@ -65,8 +68,8 @@ func TestSchema(t *testing.T) {
 	for _, one := range response.Diagnostics {
 		t.Errorf("%s: %s", one.Summary, one.Detail)
 	}
-	if response.ResourceSchemas["demo_greeting"] == nil {
-		t.Errorf("got the resources %v", response.ResourceSchemas)
+	if response.ResourceSchemas["demo_greeting"] == nil || response.DataSourceSchemas["demo_text"] == nil {
+		t.Errorf("got the resources %v and the data sources %v", response.ResourceSchemas, response.DataSourceSchemas)
 	}
 }
 
@@ -93,4 +96,15 @@ func TestGreeting(t *testing.T) {
 		t.Fatal(err)
 	}
 	want(t, "text", unpack(t, greetingType, read.NewState, read.Diagnostics, nil)["text"], "Hello, world!")
+}
+
+func TestText(t *testing.T) {
+	declared := pack(t, textType, map[string]tftypes.Value{"text": tftypes.NewValue(tftypes.String, "été"), "length": tftypes.NewValue(tftypes.Number, nil), "sha256": tftypes.NewValue(tftypes.String, nil)})
+	read, err := serve(t).ReadDataSource(t.Context(), &tfprotov6.ReadDataSourceRequest{TypeName: "demo_text", Config: declared})
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := unpack(t, textType, read.State, read.Diagnostics, nil)
+	want(t, "length", found["length"], 3)
+	want(t, "sha256", found["sha256"], "bd010c64132bf5cae8aea89f6762515727dcf68a5dd1de813c87f50a16c4513c")
 }
