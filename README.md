@@ -79,11 +79,11 @@ $ make dist VERSION=1.0.0
 ```
 
 `make dist` writes in `dist/` the files of a release, for Linux on `amd64` and `arm64`: the
-archives and `terraform-provider-demo_1.0.0_SHA256SUMS`. A release has the tag `v1.0.0`,
+archives and `tofa-demo-provider_1.0.0_SHA256SUMS`. A release has the tag `v1.0.0`,
 these files and the signature of the sums:
 
 ```console
-$ gpg --detach-sign dist/terraform-provider-demo_1.0.0_SHA256SUMS
+$ gpg --detach-sign dist/tofa-demo-provider_1.0.0_SHA256SUMS
 ```
 
 ## License

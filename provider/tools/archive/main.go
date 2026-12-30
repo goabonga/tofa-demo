@@ -7,7 +7,7 @@
 //
 //	archive PROGRAMS ARCHIVES VERSION PLATFORM...
 //
-// The program for linux_amd64 is PROGRAMS/linux_amd64/terraform-provider-demo_vVERSION.
+// The program for linux_amd64 is PROGRAMS/linux_amd64/tofa-demo-provider_vVERSION.
 package main
 
 import (
@@ -22,7 +22,7 @@ import (
 	"time"
 )
 
-const name = "terraform-provider-demo"
+const name = "tofa-demo-provider"
 
 func main() {
 	if len(os.Args) < 5 {

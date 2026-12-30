@@ -11,7 +11,7 @@ help: ## Show the targets.
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  %-6s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
 build: ## Build the provider for this computer into bin/.
-	cd provider && $(GO) build -trimpath -o ../bin/terraform-provider-demo .
+	cd provider && $(GO) build -trimpath -o ../bin/tofa-demo-provider .
 
 test: ## Check the format of the sources and run the tests.
 	cd provider && test -z "$$(gofmt -l .)" && $(GO) vet ./... && $(GO) test ./...
@@ -20,7 +20,7 @@ dist: ## Build the archives of a version and their sums into dist/, with VERSION
 	@echo '$(VERSION)' | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$$' || { echo "give the version, such as make dist VERSION=1.2.3" >&2; exit 1; }
 	cd provider && for platform in $(PLATFORMS); do \
 		CGO_ENABLED=0 GOOS=$${platform%_*} GOARCH=$${platform#*_} $(GO) build -trimpath -buildvcs=false -ldflags '-s -w -X main.version=$(VERSION)' \
-			-o ../bin/$$platform/terraform-provider-demo_v$(VERSION) . || exit 1; \
+			-o ../bin/$$platform/tofa-demo-provider_v$(VERSION) . || exit 1; \
 	done
 	cd provider && $(GO) run ./tools/archive ../bin ../dist $(VERSION) $(PLATFORMS)
-	cd dist && sha256sum -c terraform-provider-demo_$(VERSION)_SHA256SUMS
+	cd dist && sha256sum -c tofa-demo-provider_$(VERSION)_SHA256SUMS

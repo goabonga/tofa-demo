@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Chris <goabonga@pm.me>
 
-// Command terraform-provider-demo is a provider to try the installation of one.
+// Command tofa-demo-provider is a provider to try the installation of one.
 package main
 
 import (
