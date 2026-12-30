@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Chris <goabonga@pm.me>
 
-// Package demo has a resource that only computes a text: it uses no network, no file and
-// no secret.
+// Package demo has a resource and a data source that only compute texts: they use
+// no network, no file and no secret.
 package demo
 
 import (
@@ -36,5 +36,5 @@ func (*demo) Resources(context.Context) []func() resource.Resource {
 }
 
 func (*demo) DataSources(context.Context) []func() datasource.DataSource {
-	return nil
+	return []func() datasource.DataSource{func() datasource.DataSource { return &text{} }}
 }
