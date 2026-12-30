@@ -1,4 +1,4 @@
-module github.com/goabonga/tofu-demo/provider
+module github.com/goabonga/tofa-demo/provider
 
 go 1.27.5
 

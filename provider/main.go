@@ -10,7 +10,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/providerserver"
 
-	"github.com/goabonga/tofu-demo/provider/internal/demo"
+	"github.com/goabonga/tofa-demo/provider/internal/demo"
 )
 
 // version is set when the archives are built.

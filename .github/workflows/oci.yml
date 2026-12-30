@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Chris <goabonga@pm.me>
 
-# Publishes oci/hello.txt in ghcr.io/goabonga/tofu-demo, and tells its sum: a
+# Publishes oci/hello.txt in ghcr.io/goabonga/tofa-demo, and tells its sum: a
 # download names the file with it.
 name: oci
 
@@ -23,7 +23,7 @@ jobs:
       contents: read
       packages: write
     env:
-      REPOSITORY: ghcr.io/goabonga/tofu-demo
+      REPOSITORY: ghcr.io/goabonga/tofa-demo
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -39,7 +39,7 @@ jobs:
         working-directory: oci
         run: |
           oras push "$REPOSITORY:latest" \
-            --artifact-type application/vnd.goabonga.tofu-demo.v1 \
+            --artifact-type application/vnd.goabonga.tofa-demo.v1 \
             --annotation "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
             hello.txt:text/plain
       - name: Tell its address and its sum

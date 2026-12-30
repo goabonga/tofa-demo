@@ -1,4 +1,4 @@
-# tofu-demo
+# tofa-demo
 
 Small things to try `tofa`, the command of opentofa, with.
 
@@ -16,12 +16,12 @@ configuration.
 With a release and the key that signed it:
 
 ```hcl
-trust "github.com/goabonga/tofu-demo" {
+trust "github.com/goabonga/tofa-demo" {
   keys = ["./goabonga.asc"]
 }
 
 providers {
-  demo = { source = "github.com/goabonga/tofu-demo", version = "~> 1.0" }
+  demo = { source = "github.com/goabonga/tofa-demo", version = "~> 1.0" }
 }
 
 resource "demo_greeting" "world" {
@@ -49,22 +49,22 @@ host "web" {
 }
 
 module "hello" {
-  source  = "github.com/goabonga/tofu-demo//modules/hello"
+  source  = "github.com/goabonga/tofa-demo//modules/hello"
   version = "~> 1.0"
   host    = host.web
-  name    = "tofu-demo"
+  name    = "tofa-demo"
 }
 ```
 
 ## File of an OCI registry
 
-[`oci/hello.txt`](oci/hello.txt) is in `ghcr.io/goabonga/tofu-demo`, where anybody can get it:
+[`oci/hello.txt`](oci/hello.txt) is in `ghcr.io/goabonga/tofa-demo`, where anybody can get it:
 
 ```hcl
 resource "download" "hello" {
   host   = host.web
   path   = "/tmp/hello.txt"
-  url    = "oci://ghcr.io/goabonga/tofu-demo"
+  url    = "oci://ghcr.io/goabonga/tofa-demo"
   sha256 = "d8c317d478e3b8217305b1285d5520bc5ab091cd23312f6ff2d04e10a2a13c11"
 }
 ```

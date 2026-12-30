@@ -22,11 +22,11 @@ run "default" {
 run "applied" {
   apply = true
   variables {
-    name = "tofu-demo"
-    path = "/etc/hello-tofu-demo"
+    name = "tofa-demo"
+    path = "/etc/hello-tofa-demo"
   }
   assert {
-    condition = output.path == "/etc/hello-tofu-demo"
+    condition = output.path == "/etc/hello-tofa-demo"
   }
 }
 
