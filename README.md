@@ -37,6 +37,24 @@ output "length" { value = data.demo_text.greeting.length }
 ```
 
 `tofa init` checks the provider and installs it, then `tofa apply` makes the greeting.
+The key is the one of <https://github.com/goabonga.gpg>.
+
+## Module
+
+[`modules/hello`](modules/hello) writes a file that says hello on a machine:
+
+```hcl
+host "web" {
+  address = "192.0.2.10"
+}
+
+module "hello" {
+  source  = "github.com/goabonga/tofu-demo//modules/hello"
+  version = "~> 1.0"
+  host    = host.web
+  name    = "tofu-demo"
+}
+```
 
 ## Development
 
