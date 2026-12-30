@@ -56,6 +56,21 @@ module "hello" {
 }
 ```
 
+## File of an OCI registry
+
+[`oci/hello.txt`](oci/hello.txt) is in `ghcr.io/goabonga/tofu-demo`, where anybody can get it:
+
+```hcl
+resource "download" "hello" {
+  host   = host.web
+  path   = "/tmp/hello.txt"
+  url    = "oci://ghcr.io/goabonga/tofu-demo"
+  sha256 = "d8c317d478e3b8217305b1285d5520bc5ab091cd23312f6ff2d04e10a2a13c11"
+}
+```
+
+The workflow `oci`, started by hand, publishes it and shows its sum.
+
 ## Development
 
 ```console
